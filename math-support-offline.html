@@ -1,0 +1,1113 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>数学 日中参考書 | 数学日中参考手册</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@300;400;600&family=Noto+Serif+SC:wght@300;400;600&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #0f1a2e;
+  --paper: #f4f0e8;
+  --paper2: #ede8db;
+  --accent: #1a4a7a;
+  --accent2: #c0392b;
+  --gold: #b5882a;
+  --cn-blue: #1a3a6a;
+  --border: #c5b898;
+  --shadow: rgba(15,26,46,0.10);
+  --jp: 'Noto Serif JP', serif;
+  --cn: 'Noto Serif SC', serif;
+  --lat: 'Crimson Pro', Georgia, serif;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--jp);
+  min-height: 100vh;
+}
+
+/* ── Header ── */
+header {
+  background: var(--ink);
+  color: var(--paper);
+  padding: 0;
+  position: sticky;
+  top: 0;
+  z-index: 200;
+  box-shadow: 0 2px 16px var(--shadow);
+}
+
+.header-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 20px;
+  border-bottom: 2px solid var(--gold);
+}
+
+.header-title { display: flex; flex-direction: column; gap: 1px; }
+.header-title .jp { font-size: 1rem; font-weight: 600; letter-spacing: 0.14em; }
+.header-title .cn { font-family: var(--cn); font-size: 0.78rem; color: var(--gold); letter-spacing: 0.06em; }
+.offline-badge {
+  background: #2ecc71;
+  color: white;
+  font-size: 0.65rem;
+  padding: 3px 9px;
+  border-radius: 20px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+
+/* ── Search ── */
+.search-bar {
+  padding: 8px 16px;
+  display: flex;
+  gap: 8px;
+  background: #1a2a42;
+}
+
+.search-wrap { position: relative; flex: 1; }
+.search-wrap input {
+  width: 100%;
+  padding: 8px 14px 8px 36px;
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 3px;
+  color: white;
+  font-family: var(--jp);
+  font-size: 0.85rem;
+  outline: none;
+  transition: border-color 0.2s;
+}
+.search-wrap input::placeholder { color: rgba(255,255,255,0.4); }
+.search-wrap input:focus { border-color: var(--gold); }
+.search-icon {
+  position: absolute;
+  left: 10px; top: 50%;
+  transform: translateY(-50%);
+  color: rgba(255,255,255,0.4);
+  font-size: 0.9rem;
+  pointer-events: none;
+}
+
+/* ── Layout ── */
+.layout {
+  display: flex;
+  min-height: calc(100vh - 90px);
+}
+
+/* ── Sidebar ── */
+.sidebar {
+  width: 200px;
+  flex-shrink: 0;
+  background: var(--ink);
+  color: var(--paper);
+  padding: 16px 0;
+  position: sticky;
+  top: 90px;
+  height: calc(100vh - 90px);
+  overflow-y: auto;
+}
+
+.sidebar-section {
+  margin-bottom: 4px;
+}
+
+.sidebar-unit {
+  padding: 8px 16px;
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  color: var(--gold);
+  font-weight: 600;
+  text-transform: uppercase;
+  border-left: 3px solid var(--gold);
+  margin: 8px 0 2px;
+}
+
+.sidebar-link {
+  display: block;
+  padding: 7px 16px 7px 20px;
+  font-size: 0.8rem;
+  color: rgba(244,240,232,0.7);
+  cursor: pointer;
+  transition: all 0.15s;
+  border-left: 3px solid transparent;
+  letter-spacing: 0.03em;
+}
+.sidebar-link:hover { color: white; background: rgba(255,255,255,0.05); }
+.sidebar-link.active { color: white; border-left-color: var(--accent2); background: rgba(192,57,43,0.15); }
+
+/* ── Main ── */
+.main {
+  flex: 1;
+  padding: 28px 32px;
+  max-width: 760px;
+}
+
+/* Search results */
+.search-results {
+  display: none;
+  padding: 20px 32px;
+  flex: 1;
+}
+.search-results.visible { display: block; }
+.search-result-item {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 14px 18px;
+  margin-bottom: 10px;
+  cursor: pointer;
+  transition: box-shadow 0.15s;
+}
+.search-result-item:hover { box-shadow: 0 2px 12px var(--shadow); }
+.sri-unit { font-size: 0.68rem; color: var(--gold); letter-spacing: 0.1em; font-weight: 600; margin-bottom: 4px; }
+.sri-jp { font-size: 0.92rem; font-weight: 600; }
+.sri-cn { font-family: var(--cn); font-size: 0.85rem; color: var(--cn-blue); margin-top: 2px; }
+.sri-desc { font-size: 0.8rem; color: #5a4a30; margin-top: 6px; line-height: 1.6; }
+
+/* ── Topic card ── */
+.topic { display: none; }
+.topic.active { display: block; }
+
+.topic-header {
+  margin-bottom: 24px;
+  padding-bottom: 14px;
+  border-bottom: 2px solid var(--border);
+}
+.topic-unit { font-size: 0.7rem; letter-spacing: 0.14em; color: var(--gold); font-weight: 600; margin-bottom: 6px; }
+.topic-title { font-size: 1.6rem; font-weight: 600; letter-spacing: 0.04em; margin-bottom: 4px; }
+.topic-title-cn { font-family: var(--cn); font-size: 1.1rem; color: var(--cn-blue); }
+
+/* Concept box */
+.concept-box {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  overflow: hidden;
+  margin-bottom: 18px;
+  box-shadow: 1px 2px 8px var(--shadow);
+}
+
+.concept-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 16px;
+  background: var(--paper2);
+  border-bottom: 1px solid var(--border);
+  cursor: pointer;
+  user-select: none;
+}
+.concept-header:hover { background: #e4dfd2; }
+.concept-tag {
+  font-size: 0.65rem;
+  padding: 2px 8px;
+  border-radius: 2px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  flex-shrink: 0;
+}
+.tag-def { background: var(--accent); color: white; }
+.tag-formula { background: var(--accent2); color: white; }
+.tag-tip { background: var(--gold); color: white; }
+
+.concept-jp { font-size: 0.9rem; font-weight: 600; }
+.concept-cn-title { font-family: var(--cn); font-size: 0.82rem; color: var(--cn-blue); margin-left: auto; }
+.toggle-icon { font-size: 0.7rem; color: #9a8a70; transition: transform 0.2s; margin-left: 6px; }
+.concept-box.open .toggle-icon { transform: rotate(180deg); }
+
+.concept-body { display: none; padding: 16px; }
+.concept-box.open .concept-body { display: block; }
+
+.bilingual-block { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 12px; }
+.lang-jp { border-left: 3px solid var(--accent); padding-left: 12px; }
+.lang-cn { border-left: 3px solid var(--cn-blue); padding-left: 12px; }
+.lang-label { font-size: 0.62rem; letter-spacing: 0.1em; font-weight: 600; margin-bottom: 5px; }
+.lang-jp .lang-label { color: var(--accent); }
+.lang-cn .lang-label { color: var(--cn-blue); }
+.lang-jp p { font-size: 0.86rem; line-height: 1.75; }
+.lang-cn p { font-family: var(--cn); font-size: 0.86rem; line-height: 1.8; color: #1a2a4a; }
+
+.formula-block {
+  background: var(--paper2);
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  padding: 12px 16px;
+  margin: 10px 0;
+  font-family: var(--lat);
+  font-size: 1.05rem;
+  text-align: center;
+  letter-spacing: 0.03em;
+  color: var(--accent2);
+}
+
+/* Term table */
+.term-section { margin-top: 20px; }
+.term-section-title {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  color: #6a5a40;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 6px;
+  margin-bottom: 10px;
+}
+
+table.terms {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.83rem;
+}
+table.terms th {
+  background: var(--ink);
+  color: var(--paper);
+  padding: 7px 10px;
+  text-align: left;
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+}
+table.terms td {
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+}
+table.terms tr:nth-child(even) td { background: rgba(200,185,154,0.1); }
+table.terms .td-cn { font-family: var(--cn); color: var(--cn-blue); }
+table.terms .td-sym { font-family: var(--lat); font-style: italic; color: var(--accent2); }
+table.terms .td-memo { font-size: 0.78rem; color: #5a4a30; }
+
+/* Welcome screen */
+#welcome-screen {
+  padding: 20px 32px;
+  flex: 1;
+}
+.welcome-hero {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 28px 32px;
+  box-shadow: 2px 3px 14px var(--shadow);
+  margin-bottom: 20px;
+}
+.wh-title { font-size: 1.3rem; font-weight: 600; letter-spacing: 0.06em; margin-bottom: 4px; }
+.wh-title-cn { font-family: var(--cn); font-size: 1rem; color: var(--cn-blue); margin-bottom: 16px; }
+.wh-desc { font-size: 0.85rem; line-height: 1.8; color: #4a3a25; }
+.wh-desc .cn { font-family: var(--cn); color: var(--cn-blue); display: block; margin-top: 4px; }
+.quick-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin-top: 20px;
+}
+.quick-btn {
+  background: var(--paper2);
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  padding: 12px 14px;
+  cursor: pointer;
+  transition: all 0.15s;
+  text-align: left;
+}
+.quick-btn:hover { background: var(--ink); color: var(--paper); }
+.quick-btn .qb-jp { font-size: 0.85rem; font-weight: 600; }
+.quick-btn .qb-cn { font-family: var(--cn); font-size: 0.75rem; color: var(--cn-blue); display: block; margin-top: 2px; }
+.quick-btn:hover .qb-cn { color: var(--gold); }
+
+@media (max-width: 640px) {
+  .sidebar { display: none; }
+  .main { padding: 16px; }
+  .bilingual-block { grid-template-columns: 1fr; }
+  .quick-grid { grid-template-columns: 1fr; }
+  #welcome-screen { padding: 16px; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-top">
+    <div class="header-title">
+      <span class="jp">高校数学 日中参考書</span>
+      <span class="cn">高中数学日中文参考手册</span>
+    </div>
+    <span class="offline-badge">✓ OFFLINE</span>
+  </div>
+  <div class="search-bar">
+    <div class="search-wrap">
+      <span class="search-icon">🔍</span>
+      <input type="text" id="searchInput" placeholder="用語を検索… / 搜索术语…" oninput="doSearch(this.value)">
+    </div>
+  </div>
+</header>
+
+<div class="layout">
+
+  <!-- Sidebar -->
+  <nav class="sidebar" id="sidebar">
+    <div class="sidebar-section">
+      <div class="sidebar-unit">数学 I</div>
+      <a class="sidebar-link" onclick="showTopic('su1-keisu')">式と計算</a>
+      <a class="sidebar-link" onclick="showTopic('su1-2ji')">二次関数</a>
+      <a class="sidebar-link" onclick="showTopic('su1-triangle')">三角比</a>
+      <a class="sidebar-link" onclick="showTopic('su1-data')">データの分析</a>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-unit">数学 II</div>
+      <a class="sidebar-link" onclick="showTopic('su2-exp')">指数・対数</a>
+      <a class="sidebar-link" onclick="showTopic('su2-trig')">三角関数</a>
+      <a class="sidebar-link" onclick="showTopic('su2-diff')">微分法</a>
+      <a class="sidebar-link" onclick="showTopic('su2-int')">積分法</a>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-unit">数学 III</div>
+      <a class="sidebar-link" onclick="showTopic('su3-limit')">極限</a>
+      <a class="sidebar-link" onclick="showTopic('su3-diff')">微分法（発展）</a>
+      <a class="sidebar-link" onclick="showTopic('su3-int')">積分法（発展）</a>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-unit">数学 A</div>
+      <a class="sidebar-link" onclick="showTopic('sua-prob')">確率</a>
+      <a class="sidebar-link" onclick="showTopic('sua-figure')">図形の性質</a>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-unit">数学 B</div>
+      <a class="sidebar-link" onclick="showTopic('sub-vector')">ベクトル</a>
+      <a class="sidebar-link" onclick="showTopic('sub-seq')">数列</a>
+    </div>
+  </nav>
+
+  <!-- Welcome -->
+  <div id="welcome-screen">
+    <div class="welcome-hero">
+      <div class="wh-title">日本語の数学を中国語で学ぼう</div>
+      <div class="wh-title-cn">用中文学习日语数学</div>
+      <div class="wh-desc">
+        このツールはインターネット不要で使えます。用語の検索や単元ごとの解説をご覧ください。<br>
+        <span class="cn">此工具无需网络即可使用。可以搜索术语或按单元查看说明。</span>
+      </div>
+      <div class="quick-grid">
+        <div class="quick-btn" onclick="showTopic('su2-diff')">
+          <span class="qb-jp">微分法</span>
+          <span class="qb-cn">微分法（导数）</span>
+        </div>
+        <div class="quick-btn" onclick="showTopic('su3-limit')">
+          <span class="qb-jp">極限</span>
+          <span class="qb-cn">极限</span>
+        </div>
+        <div class="quick-btn" onclick="showTopic('su2-trig')">
+          <span class="qb-jp">三角関数</span>
+          <span class="qb-cn">三角函数</span>
+        </div>
+        <div class="quick-btn" onclick="showTopic('sub-vector')">
+          <span class="qb-jp">ベクトル</span>
+          <span class="qb-cn">向量</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Search Results -->
+  <div class="search-results" id="searchResults"></div>
+
+  <!-- Topics -->
+  <div class="main" id="mainArea" style="display:none">
+
+    <!-- 数I: 式と計算 -->
+    <div class="topic" id="topic-su1-keisu">
+      <div class="topic-header">
+        <div class="topic-unit">数学 I</div>
+        <div class="topic-title">式と計算・方程式と不等式</div>
+        <div class="topic-title-cn">式与计算・方程式与不等式</div>
+      </div>
+      <div class="concept-box open">
+        <div class="concept-header" onclick="toggleBox(this)">
+          <span class="concept-tag tag-def">定義</span>
+          <span class="concept-jp">因数分解</span>
+          <span class="concept-cn-title">因式分解</span>
+          <span class="toggle-icon">▼</span>
+        </div>
+        <div class="concept-body">
+          <div class="bilingual-block">
+            <div class="lang-jp"><div class="lang-label">日本語</div><p>多項式をいくつかの因数の積に変形すること。共通因数でくくる、公式を使う等の方法がある。</p></div>
+            <div class="lang-cn"><div class="lang-label">中文</div><p>将多项式分解为若干因式的乘积。方法包括：提取公因式、使用公式等。</p></div>
+          </div>
+          <div class="formula-block">a² - b² = (a+b)(a-b)　　a² ± 2ab + b² = (a ± b)²</div>
+        </div>
+      </div>
+      <div class="concept-box">
+        <div class="concept-header" onclick="toggleBox(this)">
+          <span class="concept-tag tag-formula">公式</span>
+          <span class="concept-jp">二次方程式の解の公式</span>
+          <span class="concept-cn-title">一元二次方程的求根公式</span>
+          <span class="toggle-icon">▼</span>
+        </div>
+        <div class="concept-body">
+          <div class="bilingual-block">
+            <div class="lang-jp"><div class="lang-label">日本語</div><p>ax² + bx + c = 0（a≠0）の解は解の公式で求められる。判別式D = b² - 4ac の符号で解の個数が決まる。</p></div>
+            <div class="lang-cn"><div class="lang-label">中文</div><p>ax² + bx + c = 0（a≠0）的解可以用求根公式求得。判别式 D = b² - 4ac 的符号决定解的个数。D>0：两个实数解，D=0：两个相等的实数解，D<0：无实数解。</p></div>
+          </div>
+          <div class="formula-block">x = (-b ± √(b² - 4ac)) / 2a</div>
+        </div>
+      </div>
+      <div class="term-section">
+        <div class="term-section-title">用語一覧 / 术语列表</div>
+        <table class="terms">
+          <tr><th>日本語</th><th>中文</th><th>記号</th><th>メモ</th></tr>
+          <tr><td>因数分解</td><td class="td-cn">因式分解</td><td class="td-sym">—</td><td class="td-memo">积的逆运算</td></tr>
+          <tr><td>展開</td><td class="td-cn">展开</td><td class="td-sym">—</td><td class="td-memo">因式分解的逆运算</td></tr>
+          <tr><td>判別式</td><td class="td-cn">判别式</td><td class="td-sym">D</td><td class="td-memo">D = b²-4ac</td></tr>
+          <tr><td>実数解</td><td class="td-cn">实数解</td><td class="td-sym">—</td><td class="td-memo">D≥0 のとき存在</td></tr>
+          <tr><td>虚数解</td><td class="td-cn">虚数解（复数解）</td><td class="td-sym">i</td><td class="td-memo">D<0 のとき</td></tr>
+          <tr><td>不等式</td><td class="td-cn">不等式</td><td class="td-sym">&lt; &gt; ≤ ≥</td><td class="td-memo">负数乘除时不等号方向变反</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <!-- 数I: 二次関数 -->
+    <div class="topic" id="topic-su1-2ji">
+      <div class="topic-header">
+        <div class="topic-unit">数学 I</div>
+        <div class="topic-title">二次関数</div>
+        <div class="topic-title-cn">二次函数</div>
+      </div>
+      <div class="concept-box open">
+        <div class="concept-header" onclick="toggleBox(this)">
+          <span class="concept-tag tag-def">定義</span>
+          <span class="concept-jp">二次関数の標準形</span>
+          <span class="concept-cn-title">二次函数的标准形式</span>
+          <span class="toggle-icon">▼</span>
+        </div>
+        <div class="concept-body">
+          <div class="bilingual-block">
+            <div class="lang-jp"><div class="lang-label">日本語</div><p>y = a(x - p)² + q の形。頂点は (p, q)、軸は x = p。a>0 なら下に凸（最小値あり）、a<0 なら上に凸（最大値あり）。</p></div>
+            <div class="lang-cn"><div class="lang-label">中文</div><p>形如 y = a(x-p)² + q。顶点为 (p, q)，对称轴为 x = p。a>0 时开口向上（有最小值），a<0 时开口向下（有最大值）。</p></div>
+          </div>
+          <div class="formula-block">y = a(x - p)² + q　　頂点 (p, q) / 顶点 (p, q)</div>
+        </div>
+      </div>
+      <div class="term-section">
+        <div class="term-section-title">用語一覧 / 术语列表</div>
+        <table class="terms">
+          <tr><th>日本語</th><th>中文</th><th>記号</th><th>メモ</th></tr>
+          <tr><td>頂点</td><td class="td-cn">顶点</td><td class="td-sym">(p, q)</td><td class="td-memo">最大値または最小値をとる点</td></tr>
+          <tr><td>軸</td><td class="td-cn">对称轴</td><td class="td-sym">x = p</td><td class="td-memo">抛物线的对称轴</td></tr>
+          <tr><td>下に凸</td><td class="td-cn">开口向上</td><td class="td-sym">a > 0</td><td class="td-memo">有最小值</td></tr>
+          <tr><td>上に凸</td><td class="td-cn">开口向下</td><td class="td-sym">a < 0</td><td class="td-memo">有最大值</td></tr>
+          <tr><td>平方完成</td><td class="td-cn">配方法</td><td class="td-sym">—</td><td class="td-memo">将一般式化为标准式的方法</td></tr>
+          <tr><td>グラフ</td><td class="td-cn">图像（抛物线）</td><td class="td-sym">—</td><td class="td-memo">parabola</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <!-- 数I: 三角比 -->
+    <div class="topic" id="topic-su1-triangle">
+      <div class="topic-header">
+        <div class="topic-unit">数学 I</div>
+        <div class="topic-title">三角比</div>
+        <div class="topic-title-cn">三角比（锐角三角比）</div>
+      </div>
+      <div class="concept-box open">
+        <div class="concept-header" onclick="toggleBox(this)">
+          <span class="concept-tag tag-def">定義</span>
+          <span class="concept-jp">sin・cos・tanの定義</span>
+          <span class="concept-cn-title">正弦、余弦、正切的定义</span>
+          <span class="toggle-icon">▼</span>
+        </div>
+        <div class="concept-body">
+          <div class="bilingual-block">
+            <div class="lang-jp"><div class="lang-label">日本語</div><p>直角三角形において、角θに対して：<br>sin θ = 対辺/斜辺、cos θ = 隣辺/斜辺、tan θ = 対辺/隣辺</p></div>
+            <div class="lang-cn"><div class="lang-label">中文</div><p>在直角三角形中，对于角θ：<br>sin θ = 对边/斜边，cos θ = 邻边/斜边，tan θ = 对边/邻边</p></div>
+          </div>
+          <div class="formula-block">sin²θ + cos²θ = 1　　tan θ = sin θ / cos θ</div>
+        </div>
+      </div>
+      <div class="term-section">
+        <div class="term-section-title">用語一覧 / 术语列表</div>
+        <table class="terms">
+          <tr><th>日本語</th><th>中文</th><th>記号</th><th>メモ</th></tr>
+          <tr><td>正弦</td><td class="td-cn">正弦</td><td class="td-sym">sin</td><td></td></tr>
+          <tr><td>余弦</td><td class="td-cn">余弦</td><td class="td-sym">cos</td><td></td></tr>
+          <tr><td>正接</td><td class="td-cn">正切</td><td class="td-sym">tan</td><td></td></tr>
+          <tr><td>斜辺</td><td class="td-cn">斜边</td><td class="td-sym">—</td><td class="td-memo">直角三角形の最長辺</td></tr>
+          <tr><td>対辺</td><td class="td-cn">对边</td><td class="td-sym">—</td><td class="td-memo">角θの向かいの辺</td></tr>
+          <tr><td>余弦定理</td><td class="td-cn">余弦定理</td><td class="td-sym">a²=b²+c²-2bc cosA</td><td></td></tr>
+          <tr><td>正弦定理</td><td class="td-cn">正弦定理</td><td class="td-sym">a/sinA = 2R</td><td></td></tr>
+        </table>
+      </div>
+    </div>
+
+    <!-- 数I: データの分析 -->
+    <div class="topic" id="topic-su1-data">
+      <div class="topic-header">
+        <div class="topic-unit">数学 I</div>
+        <div class="topic-title">データの分析</div>
+        <div class="topic-title-cn">数据分析</div>
+      </div>
+      <div class="term-section">
+        <div class="term-section-title">用語一覧 / 术语列表</div>
+        <table class="terms">
+          <tr><th>日本語</th><th>中文</th><th>記号</th><th>メモ</th></tr>
+          <tr><td>平均値</td><td class="td-cn">平均数（均值）</td><td class="td-sym">x̄</td><td class="td-memo">数据之和除以个数</td></tr>
+          <tr><td>中央値</td><td class="td-cn">中位数</td><td class="td-sym">—</td><td class="td-memo">排序后中间的值</td></tr>
+          <tr><td>最頻値</td><td class="td-cn">众数</td><td class="td-sym">—</td><td class="td-memo">出现次数最多的值</td></tr>
+          <tr><td>分散</td><td class="td-cn">方差</td><td class="td-sym">s²</td><td class="td-memo">偏差平方的平均</td></tr>
+          <tr><td>標準偏差</td><td class="td-cn">标准差</td><td class="td-sym">s</td><td class="td-memo">分散の正の平方根</td></tr>
+          <tr><td>相関係数</td><td class="td-cn">相关系数</td><td class="td-sym">r</td><td class="td-memo">-1 ≤ r ≤ 1</td></tr>
+          <tr><td>散布図</td><td class="td-cn">散点图</td><td class="td-sym">—</td><td class="td-memo">两组数据的关系图</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <!-- 数II: 指数・対数 -->
+    <div class="topic" id="topic-su2-exp">
+      <div class="topic-header">
+        <div class="topic-unit">数学 II</div>
+        <div class="topic-title">指数関数・対数関数</div>
+        <div class="topic-title-cn">指数函数・对数函数</div>
+      </div>
+      <div class="concept-box open">
+        <div class="concept-header" onclick="toggleBox(this)">
+          <span class="concept-tag tag-def">定義</span>
+          <span class="concept-jp">対数の定義</span>
+          <span class="concept-cn-title">对数的定义</span>
+          <span class="toggle-icon">▼</span>
+        </div>
+        <div class="concept-body">
+          <div class="bilingual-block">
+            <div class="lang-jp"><div class="lang-label">日本語</div><p>a^p = M のとき、p = log_a M と表す。a を底、M を真数という。底の条件：a > 0、a ≠ 1。真数の条件：M > 0。</p></div>
+            <div class="lang-cn"><div class="lang-label">中文</div><p>当 a^p = M 时，写作 p = log_a M。a 称为底数，M 称为真数。底数条件：a > 0 且 a ≠ 1。真数条件：M > 0。</p></div>
+          </div>
+          <div class="formula-block">log_a(MN) = log_a M + log_a N　　log_a(M/N) = log_a M - log_a N</div>
+        </div>
+      </div>
+      <div class="term-section">
+        <div class="term-section-title">用語一覧 / 术语列表</div>
+        <table class="terms">
+          <tr><th>日本語</th><th>中文</th><th>記号</th><th>メモ</th></tr>
+          <tr><td>指数</td><td class="td-cn">指数（幂）</td><td class="td-sym">aⁿ</td><td></td></tr>
+          <tr><td>対数</td><td class="td-cn">对数</td><td class="td-sym">log</td><td></td></tr>
+          <tr><td>底</td><td class="td-cn">底数</td><td class="td-sym">a</td><td class="td-memo">a > 0, a ≠ 1</td></tr>
+          <tr><td>真数</td><td class="td-cn">真数</td><td class="td-sym">M</td><td class="td-memo">M > 0</td></tr>
+          <tr><td>常用対数</td><td class="td-cn">常用对数</td><td class="td-sym">log₁₀</td><td class="td-memo">底が10</td></tr>
+          <tr><td>自然対数</td><td class="td-cn">自然对数</td><td class="td-sym">ln</td><td class="td-memo">底が e≈2.718</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <!-- 数II: 三角関数 -->
+    <div class="topic" id="topic-su2-trig">
+      <div class="topic-header">
+        <div class="topic-unit">数学 II</div>
+        <div class="topic-title">三角関数</div>
+        <div class="topic-title-cn">三角函数</div>
+      </div>
+      <div class="concept-box open">
+        <div class="concept-header" onclick="toggleBox(this)">
+          <span class="concept-tag tag-def">定義</span>
+          <span class="concept-jp">弧度法（ラジアン）</span>
+          <span class="concept-cn-title">弧度制（弧度）</span>
+          <span class="toggle-icon">▼</span>
+        </div>
+        <div class="concept-body">
+          <div class="bilingual-block">
+            <div class="lang-jp"><div class="lang-label">日本語</div><p>角の大きさをラジアン（rad）で表す方法。1 rad は弧の長さが半径と等しい角度。180° = π rad。</p></div>
+            <div class="lang-cn"><div class="lang-label">中文</div><p>用弧度（rad）表示角度的方法。1 弧度是弧长等于半径时所对应的圆心角。180° = π 弧度。</p></div>
+          </div>
+          <div class="formula-block">180° = π rad　　360° = 2π rad　　90° = π/2 rad</div>
+        </div>
+      </div>
+      <div class="concept-box">
+        <div class="concept-header" onclick="toggleBox(this)">
+          <span class="concept-tag tag-formula">公式</span>
+          <span class="concept-jp">加法定理</span>
+          <span class="concept-cn-title">和差化积公式（加法定理）</span>
+          <span class="toggle-icon">▼</span>
+        </div>
+        <div class="concept-body">
+          <div class="bilingual-block">
+            <div class="lang-jp"><div class="lang-label">日本語</div><p>二つの角の和・差の三角関数を、それぞれの角の三角関数で表す公式。二倍角の公式などの基礎となる。</p></div>
+            <div class="lang-cn"><div class="lang-label">中文</div><p>用两角各自的三角函数表示两角之和或差的三角函数的公式。是二倍角公式等的基础。</p></div>
+          </div>
+          <div class="formula-block">sin(α±β) = sinα cosβ ± cosα sinβ<br>cos(α±β) = cosα cosβ ∓ sinα sinβ</div>
+        </div>
+      </div>
+      <div class="term-section">
+        <div class="term-section-title">用語一覧 / 术语列表</div>
+        <table class="terms">
+          <tr><th>日本語</th><th>中文</th><th>記号</th><th>メモ</th></tr>
+          <tr><td>弧度法</td><td class="td-cn">弧度制</td><td class="td-sym">rad</td><td></td></tr>
+          <tr><td>度数法</td><td class="td-cn">角度制</td><td class="td-sym">°</td><td></td></tr>
+          <tr><td>周期</td><td class="td-cn">周期</td><td class="td-sym">T</td><td class="td-memo">sin・cos の周期は 2π</td></tr>
+          <tr><td>振幅</td><td class="td-cn">振幅</td><td class="td-sym">A</td><td class="td-memo">y=A sin θ の |A|</td></tr>
+          <tr><td>加法定理</td><td class="td-cn">和差化积公式</td><td class="td-sym">—</td><td></td></tr>
+          <tr><td>二倍角の公式</td><td class="td-cn">二倍角公式</td><td class="td-sym">sin 2θ, cos 2θ</td><td></td></tr>
+        </table>
+      </div>
+    </div>
+
+    <!-- 数II: 微分法 -->
+    <div class="topic" id="topic-su2-diff">
+      <div class="topic-header">
+        <div class="topic-unit">数学 II</div>
+        <div class="topic-title">微分法</div>
+        <div class="topic-title-cn">微分法（导数）</div>
+      </div>
+      <div class="concept-box open">
+        <div class="concept-header" onclick="toggleBox(this)">
+          <span class="concept-tag tag-def">定義</span>
+          <span class="concept-jp">微分係数・導関数</span>
+          <span class="concept-cn-title">导数的定义</span>
+          <span class="toggle-icon">▼</span>
+        </div>
+        <div class="concept-body">
+          <div class="bilingual-block">
+            <div class="lang-jp"><div class="lang-label">日本語</div><p>x = a における微分係数は、その点での曲線の接線の傾きを表す。関数全体を微分したものを導関数 f'(x) という。</p></div>
+            <div class="lang-cn"><div class="lang-label">中文</div><p>x = a 处的导数表示曲线在该点切线的斜率。将整个函数微分得到的函数称为导函数 f'(x)。</p></div>
+          </div>
+          <div class="formula-block">f'(x) = lim[h→0] (f(x+h) - f(x)) / h</div>
+        </div>
+      </div>
+      <div class="concept-box">
+        <div class="concept-header" onclick="toggleBox(this)">
+          <span class="concept-tag tag-formula">公式</span>
+          <span class="concept-jp">微分の基本公式</span>
+          <span class="concept-cn-title">基本求导公式</span>
+          <span class="toggle-icon">▼</span>
+        </div>
+        <div class="concept-body">
+          <div class="bilingual-block">
+            <div class="lang-jp"><div class="lang-label">日本語</div><p>べき乗関数 xⁿ を微分すると n·xⁿ⁻¹ になる。定数は微分すると 0 になる。和・差の微分はそれぞれを微分する。</p></div>
+            <div class="lang-cn"><div class="lang-label">中文</div><p>幂函数 xⁿ 求导得 n·xⁿ⁻¹。常数求导为 0。和与差的导数等于各自求导后相加减。</p></div>
+          </div>
+          <div class="formula-block">(xⁿ)' = nxⁿ⁻¹　　(c)' = 0　　(f±g)' = f'±g'</div>
+        </div>
+      </div>
+      <div class="term-section">
+        <div class="term-section-title">用語一覧 / 术语列表</div>
+        <table class="terms">
+          <tr><th>日本語</th><th>中文</th><th>記号</th><th>メモ</th></tr>
+          <tr><td>微分する</td><td class="td-cn">求导数 / 微分</td><td class="td-sym">f'(x), dy/dx</td><td></td></tr>
+          <tr><td>導関数</td><td class="td-cn">导函数</td><td class="td-sym">f'(x)</td><td></td></tr>
+          <tr><td>微分係数</td><td class="td-cn">（某点的）导数</td><td class="td-sym">f'(a)</td><td class="td-memo">一点での接線の傾き</td></tr>
+          <tr><td>接線</td><td class="td-cn">切线</td><td class="td-sym">—</td><td></td></tr>
+          <tr><td>増加・減少</td><td class="td-cn">递增·递减</td><td class="td-sym">f'>0, f'<0</td><td></td></tr>
+          <tr><td>極値</td><td class="td-cn">极值</td><td class="td-sym">—</td><td class="td-memo">极大值·极小值</td></tr>
+          <tr><td>極大・極小</td><td class="td-cn">极大值·极小值</td><td class="td-sym">—</td><td></td></tr>
+        </table>
+      </div>
+    </div>
+
+    <!-- 数II: 積分法 -->
+    <div class="topic" id="topic-su2-int">
+      <div class="topic-header">
+        <div class="topic-unit">数学 II</div>
+        <div class="topic-title">積分法</div>
+        <div class="topic-title-cn">积分法</div>
+      </div>
+      <div class="concept-box open">
+        <div class="concept-header" onclick="toggleBox(this)">
+          <span class="concept-tag tag-def">定義</span>
+          <span class="concept-jp">不定積分・定積分</span>
+          <span class="concept-cn-title">不定积分与定积分</span>
+          <span class="toggle-icon">▼</span>
+        </div>
+        <div class="concept-body">
+          <div class="bilingual-block">
+            <div class="lang-jp"><div class="lang-label">日本語</div><p>不定積分は微分の逆演算。∫f(x)dx = F(x) + C（C は積分定数）。定積分 ∫[a,b]f(x)dx は a から b まで囲まれた面積を表す。</p></div>
+            <div class="lang-cn"><div class="lang-label">中文</div><p>不定积分是微分的逆运算。∫f(x)dx = F(x) + C（C 为积分常数）。定积分 ∫[a,b]f(x)dx 表示从 a 到 b 所围成的面积。</p></div>
+          </div>
+          <div class="formula-block">∫xⁿdx = xⁿ⁺¹/(n+1) + C　　∫[a,b]f(x)dx = F(b) - F(a)</div>
+        </div>
+      </div>
+      <div class="term-section">
+        <div class="term-section-title">用語一覧 / 术语列表</div>
+        <table class="terms">
+          <tr><th>日本語</th><th>中文</th><th>記号</th><th>メモ</th></tr>
+          <tr><td>積分する</td><td class="td-cn">积分</td><td class="td-sym">∫</td><td></td></tr>
+          <tr><td>不定積分</td><td class="td-cn">不定积分</td><td class="td-sym">∫f(x)dx</td><td class="td-memo">+C を忘れずに</td></tr>
+          <tr><td>定積分</td><td class="td-cn">定积分</td><td class="td-sym">∫[a,b]</td><td></td></tr>
+          <tr><td>積分定数</td><td class="td-cn">积分常数</td><td class="td-sym">C</td><td></td></tr>
+          <tr><td>原始関数</td><td class="td-cn">原函数</td><td class="td-sym">F(x)</td><td></td></tr>
+          <tr><td>面積</td><td class="td-cn">面积</td><td class="td-sym">S</td><td class="td-memo">S = ∫[a,b]|f(x)|dx</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <!-- 数III: 極限 -->
+    <div class="topic" id="topic-su3-limit">
+      <div class="topic-header">
+        <div class="topic-unit">数学 III</div>
+        <div class="topic-title">数列の極限・関数の極限</div>
+        <div class="topic-title-cn">数列的极限·函数的极限</div>
+      </div>
+      <div class="concept-box open">
+        <div class="concept-header" onclick="toggleBox(this)">
+          <span class="concept-tag tag-def">定義</span>
+          <span class="concept-jp">収束と発散</span>
+          <span class="concept-cn-title">收敛与发散</span>
+          <span class="toggle-icon">▼</span>
+        </div>
+        <div class="concept-body">
+          <div class="bilingual-block">
+            <div class="lang-jp"><div class="lang-label">日本語</div><p>数列 {aₙ} が n→∞ のとき一定の値 α に近づくとき「収束する」といい、lim[n→∞] aₙ = α と書く。近づかない場合は「発散する」という。</p></div>
+            <div class="lang-cn"><div class="lang-label">中文</div><p>当 n→∞ 时，数列 {aₙ} 趋近于某个定值 α，称为"收敛"，写作 lim[n→∞] aₙ = α。如果不趋近于定值，则称为"发散"。</p></div>
+          </div>
+          <div class="formula-block">lim[n→∞] aₙ = α　（収束 / 收敛）　　lim[n→∞] aₙ = ±∞　（発散 / 发散）</div>
+        </div>
+      </div>
+      <div class="term-section">
+        <div class="term-section-title">用語一覧 / 术语列表</div>
+        <table class="terms">
+          <tr><th>日本語</th><th>中文</th><th>記号</th><th>メモ</th></tr>
+          <tr><td>極限</td><td class="td-cn">极限</td><td class="td-sym">lim</td><td></td></tr>
+          <tr><td>収束</td><td class="td-cn">收敛</td><td class="td-sym">→α</td><td></td></tr>
+          <tr><td>発散</td><td class="td-cn">发散</td><td class="td-sym">→±∞</td><td></td></tr>
+          <tr><td>振動</td><td class="td-cn">振荡（不收敛也不发散）</td><td class="td-sym">—</td><td></td></tr>
+          <tr><td>連続</td><td class="td-cn">连续</td><td class="td-sym">—</td><td class="td-memo">極限値 = 関数値</td></tr>
+          <tr><td>不連続</td><td class="td-cn">不连续（间断）</td><td class="td-sym">—</td><td></td></tr>
+          <tr><td>はさみうちの原理</td><td class="td-cn">夹逼定理</td><td class="td-sym">—</td><td class="td-memo">squeeze theorem</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <!-- 数III: 微分（発展） -->
+    <div class="topic" id="topic-su3-diff">
+      <div class="topic-header">
+        <div class="topic-unit">数学 III</div>
+        <div class="topic-title">微分法（発展）</div>
+        <div class="topic-title-cn">微分法（进阶）</div>
+      </div>
+      <div class="concept-box open">
+        <div class="concept-header" onclick="toggleBox(this)">
+          <span class="concept-tag tag-formula">公式</span>
+          <span class="concept-jp">積・商・合成関数の微分</span>
+          <span class="concept-cn-title">乘积、商与复合函数的求导</span>
+          <span class="toggle-icon">▼</span>
+        </div>
+        <div class="concept-body">
+          <div class="bilingual-block">
+            <div class="lang-jp"><div class="lang-label">日本語</div><p>積の微分：(fg)' = f'g + fg'。商の微分：(f/g)' = (f'g - fg')/g²。合成関数の微分（連鎖律）：{f(g(x))}' = f'(g(x))·g'(x)</p></div>
+            <div class="lang-cn"><div class="lang-label">中文</div><p>乘积求导：(fg)' = f'g + fg'。商的求导：(f/g)' = (f'g - fg')/g²。复合函数求导（链式法则）：{f(g(x))}' = f'(g(x))·g'(x)</p></div>
+          </div>
+          <div class="formula-block">(sin x)' = cos x　　(cos x)' = -sin x　　(eˣ)' = eˣ　　(ln x)' = 1/x</div>
+        </div>
+      </div>
+      <div class="term-section">
+        <div class="term-section-title">用語一覧 / 术语列表</div>
+        <table class="terms">
+          <tr><th>日本語</th><th>中文</th><th>記号</th><th>メモ</th></tr>
+          <tr><td>合成関数</td><td class="td-cn">复合函数</td><td class="td-sym">f(g(x))</td><td></td></tr>
+          <tr><td>連鎖律</td><td class="td-cn">链式法则</td><td class="td-sym">—</td><td class="td-memo">chain rule</td></tr>
+          <tr><td>対数微分法</td><td class="td-cn">对数求导法</td><td class="td-sym">—</td><td></td></tr>
+          <tr><td>第二次導関数</td><td class="td-cn">二阶导数</td><td class="td-sym">f''(x)</td><td></td></tr>
+          <tr><td>変曲点</td><td class="td-cn">拐点</td><td class="td-sym">—</td><td class="td-memo">f''=0 で凹凸が変わる点</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <!-- 数III: 積分（発展） -->
+    <div class="topic" id="topic-su3-int">
+      <div class="topic-header">
+        <div class="topic-unit">数学 III</div>
+        <div class="topic-title">積分法（発展）</div>
+        <div class="topic-title-cn">积分法（进阶）</div>
+      </div>
+      <div class="concept-box open">
+        <div class="concept-header" onclick="toggleBox(this)">
+          <span class="concept-tag tag-formula">公式</span>
+          <span class="concept-jp">置換積分・部分積分</span>
+          <span class="concept-cn-title">换元积分法·分部积分法</span>
+          <span class="toggle-icon">▼</span>
+        </div>
+        <div class="concept-body">
+          <div class="bilingual-block">
+            <div class="lang-jp"><div class="lang-label">日本語</div><p>置換積分：変数を置き換えて積分しやすい形にする。部分積分：(fg)' = f'g + fg' から導かれる、積の積分の公式。</p></div>
+            <div class="lang-cn"><div class="lang-label">中文</div><p>换元积分法：通过替换变量，使积分变得易于计算。分部积分法：由 (fg)' = f'g + fg' 推导出的，用于乘积形式积分的公式。</p></div>
+          </div>
+          <div class="formula-block">∫f(g(x))g'(x)dx = ∫f(t)dt　　∫f'g dx = fg - ∫fg' dx</div>
+        </div>
+      </div>
+      <div class="term-section">
+        <div class="term-section-title">用語一覧 / 术语列表</div>
+        <table class="terms">
+          <tr><th>日本語</th><th>中文</th><th>記号</th><th>メモ</th></tr>
+          <tr><td>置換積分</td><td class="td-cn">换元积分法</td><td class="td-sym">t = g(x)</td><td></td></tr>
+          <tr><td>部分積分</td><td class="td-cn">分部积分法</td><td class="td-sym">∫f'g</td><td></td></tr>
+          <tr><td>体積</td><td class="td-cn">体积</td><td class="td-sym">V</td><td class="td-memo">回転体の体積 V=π∫y²dx</td></tr>
+          <tr><td>広義積分</td><td class="td-cn">广义积分（反常积分）</td><td class="td-sym">∫[a,∞)</td><td></td></tr>
+        </table>
+      </div>
+    </div>
+
+    <!-- 数A: 確率 -->
+    <div class="topic" id="topic-sua-prob">
+      <div class="topic-header">
+        <div class="topic-unit">数学 A</div>
+        <div class="topic-title">場合の数・確率</div>
+        <div class="topic-title-cn">排列组合·概率</div>
+      </div>
+      <div class="concept-box open">
+        <div class="concept-header" onclick="toggleBox(this)">
+          <span class="concept-tag tag-def">定義</span>
+          <span class="concept-jp">順列と組み合わせ</span>
+          <span class="concept-cn-title">排列与组合</span>
+          <span class="toggle-icon">▼</span>
+        </div>
+        <div class="concept-body">
+          <div class="bilingual-block">
+            <div class="lang-jp"><div class="lang-label">日本語</div><p>順列 nPr：n 個から r 個を選んで並べる（順序あり）。組み合わせ nCr：n 個から r 個を選ぶ（順序なし）。</p></div>
+            <div class="lang-cn"><div class="lang-label">中文</div><p>排列 nPr：从 n 个中选 r 个并排列（有顺序）。组合 nCr：从 n 个中选 r 个（无顺序）。</p></div>
+          </div>
+          <div class="formula-block">nPr = n!/(n-r)!　　nCr = n! / (r!(n-r)!)</div>
+        </div>
+      </div>
+      <div class="term-section">
+        <div class="term-section-title">用語一覧 / 术语列表</div>
+        <table class="terms">
+          <tr><th>日本語</th><th>中文</th><th>記号</th><th>メモ</th></tr>
+          <tr><td>場合の数</td><td class="td-cn">方案数</td><td class="td-sym">—</td><td></td></tr>
+          <tr><td>順列</td><td class="td-cn">排列</td><td class="td-sym">nPr</td><td class="td-memo">순서 있음</td></tr>
+          <tr><td>組み合わせ</td><td class="td-cn">组合</td><td class="td-sym">nCr</td><td class="td-memo">순서 없음</td></tr>
+          <tr><td>確率</td><td class="td-cn">概率</td><td class="td-sym">P</td><td class="td-memo">0 ≤ P ≤ 1</td></tr>
+          <tr><td>余事象</td><td class="td-cn">对立事件（余事件）</td><td class="td-sym">Ā</td><td class="td-memo">P(Ā) = 1 - P(A)</td></tr>
+          <tr><td>独立</td><td class="td-cn">独立</td><td class="td-sym">—</td><td></td></tr>
+          <tr><td>条件付き確率</td><td class="td-cn">条件概率</td><td class="td-sym">P(B|A)</td><td></td></tr>
+        </table>
+      </div>
+    </div>
+
+    <!-- 数A: 図形 -->
+    <div class="topic" id="topic-sua-figure">
+      <div class="topic-header">
+        <div class="topic-unit">数学 A</div>
+        <div class="topic-title">図形の性質</div>
+        <div class="topic-title-cn">图形的性质</div>
+      </div>
+      <div class="term-section">
+        <div class="term-section-title">用語一覧 / 术语列表</div>
+        <table class="terms">
+          <tr><th>日本語</th><th>中文</th><th>記号</th><th>メモ</th></tr>
+          <tr><td>内角</td><td class="td-cn">内角</td><td class="td-sym">—</td><td></td></tr>
+          <tr><td>外角</td><td class="td-cn">外角</td><td class="td-sym">—</td><td></td></tr>
+          <tr><td>内接円</td><td class="td-cn">内切圆</td><td class="td-sym">—</td><td></td></tr>
+          <tr><td>外接円</td><td class="td-cn">外接圆</td><td class="td-sym">R</td><td></td></tr>
+          <tr><td>重心</td><td class="td-cn">重心</td><td class="td-sym">G</td><td></td></tr>
+          <tr><td>垂心</td><td class="td-cn">垂心</td><td class="td-sym">H</td><td></td></tr>
+          <tr><td>二等分線</td><td class="td-cn">角平分线</td><td class="td-sym">—</td><td></td></tr>
+          <tr><td>メネラウスの定理</td><td class="td-cn">梅涅劳斯定理</td><td class="td-sym">—</td><td></td></tr>
+        </table>
+      </div>
+    </div>
+
+    <!-- 数B: ベクトル -->
+    <div class="topic" id="topic-sub-vector">
+      <div class="topic-header">
+        <div class="topic-unit">数学 B</div>
+        <div class="topic-title">ベクトル</div>
+        <div class="topic-title-cn">向量</div>
+      </div>
+      <div class="concept-box open">
+        <div class="concept-header" onclick="toggleBox(this)">
+          <span class="concept-tag tag-def">定義</span>
+          <span class="concept-jp">内積</span>
+          <span class="concept-cn-title">内积（点积）</span>
+          <span class="toggle-icon">▼</span>
+        </div>
+        <div class="concept-body">
+          <div class="bilingual-block">
+            <div class="lang-jp"><div class="lang-label">日本語</div><p>ベクトル a, b のなす角を θ とすると、内積 a·b = |a||b|cosθ。内積が 0 なら二つのベクトルは直交する。</p></div>
+            <div class="lang-cn"><div class="lang-label">中文</div><p>设向量 a 与 b 的夹角为 θ，则内积 a·b = |a||b|cosθ。内积为 0 表示两向量垂直（正交）。</p></div>
+          </div>
+          <div class="formula-block">→a · →b = |→a||→b|cosθ = a₁b₁ + a₂b₂</div>
+        </div>
+      </div>
+      <div class="term-section">
+        <div class="term-section-title">用語一覧 / 术语列表</div>
+        <table class="terms">
+          <tr><th>日本語</th><th>中文</th><th>記号</th><th>メモ</th></tr>
+          <tr><td>ベクトル</td><td class="td-cn">向量</td><td class="td-sym">→a</td><td class="td-memo">大きさと向きを持つ量</td></tr>
+          <tr><td>大きさ（絶対値）</td><td class="td-cn">模（大小）</td><td class="td-sym">|→a|</td><td></td></tr>
+          <tr><td>内積</td><td class="td-cn">内积（点积）</td><td class="td-sym">→a·→b</td><td></td></tr>
+          <tr><td>単位ベクトル</td><td class="td-cn">单位向量</td><td class="td-sym">|→e|=1</td><td></td></tr>
+          <tr><td>平行</td><td class="td-cn">平行</td><td class="td-sym">→a // →b</td><td class="td-memo">→a = k→b</td></tr>
+          <tr><td>垂直（直交）</td><td class="td-cn">垂直（正交）</td><td class="td-sym">→a⊥→b</td><td class="td-memo">内積 = 0</td></tr>
+          <tr><td>位置ベクトル</td><td class="td-cn">位置向量</td><td class="td-sym">→OP</td><td></td></tr>
+        </table>
+      </div>
+    </div>
+
+    <!-- 数B: 数列 -->
+    <div class="topic" id="topic-sub-seq">
+      <div class="topic-header">
+        <div class="topic-unit">数学 B</div>
+        <div class="topic-title">数列</div>
+        <div class="topic-title-cn">数列</div>
+      </div>
+      <div class="concept-box open">
+        <div class="concept-header" onclick="toggleBox(this)">
+          <span class="concept-tag tag-def">定義</span>
+          <span class="concept-jp">等差数列・等比数列</span>
+          <span class="concept-cn-title">等差数列·等比数列</span>
+          <span class="toggle-icon">▼</span>
+        </div>
+        <div class="concept-body">
+          <div class="bilingual-block">
+            <div class="lang-jp"><div class="lang-label">日本語</div><p>等差数列：隣り合う項の差（公差 d）が一定。一般項 aₙ = a₁ + (n-1)d。<br>等比数列：隣り合う項の比（公比 r）が一定。一般項 aₙ = a₁·rⁿ⁻¹。</p></div>
+            <div class="lang-cn"><div class="lang-label">中文</div><p>等差数列：相邻两项之差（公差 d）相等。通项公式 aₙ = a₁ + (n-1)d。<br>等比数列：相邻两项之比（公比 r）相等。通项公式 aₙ = a₁·rⁿ⁻¹。</p></div>
+          </div>
+          <div class="formula-block">Sₙ = n(a₁+aₙ)/2　（等差）　　Sₙ = a₁(1-rⁿ)/(1-r)　（等比）</div>
+        </div>
+      </div>
+      <div class="term-section">
+        <div class="term-section-title">用語一覧 / 术语列表</div>
+        <table class="terms">
+          <tr><th>日本語</th><th>中文</th><th>記号</th><th>メモ</th></tr>
+          <tr><td>数列</td><td class="td-cn">数列</td><td class="td-sym">{aₙ}</td><td></td></tr>
+          <tr><td>一般項</td><td class="td-cn">通项公式</td><td class="td-sym">aₙ</td><td></td></tr>
+          <tr><td>等差数列</td><td class="td-cn">等差数列</td><td class="td-sym">—</td><td class="td-memo">公差 = 常数</td></tr>
+          <tr><td>等比数列</td><td class="td-cn">等比数列</td><td class="td-sym">—</td><td class="td-memo">公比 = 常数</td></tr>
+          <tr><td>公差</td><td class="td-cn">公差</td><td class="td-sym">d</td><td></td></tr>
+          <tr><td>公比</td><td class="td-cn">公比</td><td class="td-sym">r</td><td></td></tr>
+          <tr><td>部分和</td><td class="td-cn">部分和</td><td class="td-sym">Sₙ</td><td></td></tr>
+          <tr><td>漸化式</td><td class="td-cn">递推公式</td><td class="td-sym">aₙ₊₁=f(aₙ)</td><td></td></tr>
+          <tr><td>数学的帰納法</td><td class="td-cn">数学归纳法</td><td class="td-sym">—</td><td></td></tr>
+        </table>
+      </div>
+    </div>
+
+  </div><!-- /main -->
+</div><!-- /layout -->
+
+<script>
+// ── Search data ──
+const allTerms = [
+  // 数I
+  {unit:'数I', topic:'su1-keisu', jp:'因数分解', cn:'因式分解', desc:'多項式をいくつかの因数の積に変形すること'},
+  {unit:'数I', topic:'su1-keisu', jp:'展開', cn:'展开', desc:'因数分解の逆演算'},
+  {unit:'数I', topic:'su1-keisu', jp:'判別式', cn:'判别式', desc:'D = b²-4ac。解の個数を判定する'},
+  {unit:'数I', topic:'su1-keisu', jp:'二次方程式の解の公式', cn:'一元二次方程的求根公式', desc:'x = (-b ± √(b²-4ac)) / 2a'},
+  {unit:'数I', topic:'su1-2ji', jp:'二次関数', cn:'二次函数', desc:'y = ax² + bx + c の形の関数'},
+  {unit:'数I', topic:'su1-2ji', jp:'頂点', cn:'顶点', desc:'二次関数の最大値・最小値をとる点'},
+  {unit:'数I', topic:'su1-2ji', jp:'平方完成', cn:'配方法', desc:'y = a(x-p)² + q の標準形にする操作'},
+  {unit:'数I', topic:'su1-triangle', jp:'三角比', cn:'三角比', desc:'直角三角形における sin, cos, tan の比'},
+  {unit:'数I', topic:'su1-triangle', jp:'正弦定理', cn:'正弦定理', desc:'a/sinA = b/sinB = 2R'},
+  {unit:'数I', topic:'su1-triangle', jp:'余弦定理', cn:'余弦定理', desc:'a² = b² + c² - 2bc cosA'},
+  {unit:'数I', topic:'su1-data', jp:'平均値', cn:'平均数（均值）', desc:'データの合計をデータ数で割った値'},
+  {unit:'数I', topic:'su1-data', jp:'標準偏差', cn:'标准差', desc:'データのばらつきの大きさを表す指標'},
+  {unit:'数I', topic:'su1-data', jp:'相関係数', cn:'相关系数', desc:'二つのデータの相関の強さ。-1 ≤ r ≤ 1'},
+  // 数II
+  {unit:'数II', topic:'su2-exp', jp:'対数', cn:'对数', desc:'a^p = M のとき p = log_a M'},
+  {unit:'数II', topic:'su2-exp', jp:'自然対数', cn:'自然对数', desc:'底が e（≈2.718）の対数。ln と書く'},
+  {unit:'数II', topic:'su2-trig', jp:'弧度法', cn:'弧度制', desc:'角度をラジアンで表す方法。180° = π rad'},
+  {unit:'数II', topic:'su2-trig', jp:'加法定理', cn:'和差化积公式', desc:'sin(α±β), cos(α±β) を展開する公式'},
+  {unit:'数II', topic:'su2-trig', jp:'周期', cn:'周期', desc:'sin・cos の周期は 2π、tan の周期は π'},
+  {unit:'数II', topic:'su2-diff', jp:'微分', cn:'微分（求导）', desc:'関数の変化率。接線の傾きを求める操作'},
+  {unit:'数II', topic:'su2-diff', jp:'導関数', cn:'导函数', desc:'f\'(x)。微分して得られる関数'},
+  {unit:'数II', topic:'su2-diff', jp:'極値', cn:'极值', desc:'f\'(x) = 0 となる点での極大・極小値'},
+  {unit:'数II', topic:'su2-diff', jp:'接線', cn:'切线', desc:'曲線上の一点における接する直線'},
+  {unit:'数II', topic:'su2-int', jp:'積分', cn:'积分', desc:'微分の逆演算。面積を求めるのに使う'},
+  {unit:'数II', topic:'su2-int', jp:'不定積分', cn:'不定积分', desc:'∫f(x)dx = F(x) + C'},
+  {unit:'数II', topic:'su2-int', jp:'定積分', cn:'定积分', desc:'∫[a,b]f(x)dx。aからbまでの面積'},
+  {unit:'数II', topic:'su2-int', jp:'積分定数', cn:'积分常数', desc:'不定積分のとき必ず付ける C'},
+  // 数III
+  {unit:'数III', topic:'su3-limit', jp:'極限', cn:'极限', desc:'n→∞ や x→a のときの値の近づき方'},
+  {unit:'数III', topic:'su3-limit', jp:'収束', cn:'收敛', desc:'数列や関数が一定の値に近づくこと'},
+  {unit:'数III', topic:'su3-limit', jp:'発散', cn:'发散', desc:'無限大に向かって値が大きくなること'},
+  {unit:'数III', topic:'su3-limit', jp:'はさみうちの原理', cn:'夹逼定理', desc:'squeeze theorem。上下から挟んで極限を求める'},
+  {unit:'数III', topic:'su3-diff', jp:'合成関数の微分', cn:'复合函数求导（链式法则）', desc:'{f(g(x))}\' = f\'(g(x))·g\'(x)'},
+  {unit:'数III', topic:'su3-diff', jp:'変曲点', cn:'拐点', desc:'f\'\'=0 で凹凸が変わる点'},
+  {unit:'数III', topic:'su3-int', jp:'置換積分', cn:'换元积分法', desc:'変数を置き換えて積分する方法'},
+  {unit:'数III', topic:'su3-int', jp:'部分積分', cn:'分部积分法', desc:'∫f\'g dx = fg - ∫fg\' dx'},
+  // 数A
+  {unit:'数A', topic:'sua-prob', jp:'順列', cn:'排列', desc:'n個からr個を選んで並べる。nPr'},
+  {unit:'数A', topic:'sua-prob', jp:'組み合わせ', cn:'组合', desc:'n個からr個を選ぶ（順序なし）。nCr'},
+  {unit:'数A', topic:'sua-prob', jp:'確率', cn:'概率', desc:'事象の起こりやすさ。0 ≤ P ≤ 1'},
+  {unit:'数A', topic:'sua-prob', jp:'余事象', cn:'对立事件', desc:'P(Ā) = 1 - P(A)'},
+  {unit:'数A', topic:'sua-prob', jp:'条件付き確率', cn:'条件概率', desc:'P(B|A) = P(A∩B)/P(A)'},
+  {unit:'数A', topic:'sua-figure', jp:'内接円', cn:'内切圆', desc:'三角形の三辺に接する円'},
+  {unit:'数A', topic:'sua-figure', jp:'外接円', cn:'外接圆', desc:'三角形の三頂点を通る円。半径R'},
+  {unit:'数A', topic:'sua-figure', jp:'重心', cn:'重心', desc:'三中線の交点。各中線を2:1に内分'},
+  // 数B
+  {unit:'数B', topic:'sub-vector', jp:'ベクトル', cn:'向量', desc:'大きさと向きを持つ量'},
+  {unit:'数B', topic:'sub-vector', jp:'内積', cn:'内积（点积）', desc:'→a·→b = |a||b|cosθ'},
+  {unit:'数B', topic:'sub-vector', jp:'単位ベクトル', cn:'单位向量', desc:'大きさが1のベクトル'},
+  {unit:'数B', topic:'sub-seq', jp:'等差数列', cn:'等差数列', desc:'隣接項の差（公差d）が一定の数列'},
+  {unit:'数B', topic:'sub-seq', jp:'等比数列', cn:'等比数列', desc:'隣接項の比（公比r）が一定の数列'},
+  {unit:'数B', topic:'sub-seq', jp:'漸化式', cn:'递推公式', desc:'aₙ₊₁ = f(aₙ) の形。数列の隣接関係式'},
+  {unit:'数B', topic:'sub-seq', jp:'数学的帰納法', cn:'数学归纳法', desc:'n=1 の成立と n→n+1 の継承を示す証明法'},
+];
+
+function doSearch(q) {
+  const welcome = document.getElementById('welcome-screen');
+  const mainArea = document.getElementById('mainArea');
+  const results = document.getElementById('searchResults');
+
+  if (!q.trim()) {
+    results.classList.remove('visible');
+    welcome.style.display = 'block';
+    mainArea.style.display = 'none';
+    return;
+  }
+
+  const lower = q.toLowerCase();
+  const hits = allTerms.filter(t =>
+    t.jp.includes(q) || t.cn.includes(q) ||
+    t.jp.toLowerCase().includes(lower) ||
+    t.desc.includes(q)
+  );
+
+  welcome.style.display = 'none';
+  mainArea.style.display = 'none';
+  results.classList.add('visible');
+
+  if (hits.length === 0) {
+    results.innerHTML = '<p style="color:#7a6a50;font-size:0.85rem;padding:20px 0">該当する用語が見つかりませんでした。/ 没有找到相关术语。</p>';
+    return;
+  }
+
+  results.innerHTML = `<p style="font-size:0.75rem;color:#7a6a50;margin-bottom:12px;letter-spacing:0.06em">${hits.length} 件見つかりました / 找到 ${hits.length} 条结果</p>` +
+    hits.map(t => `
+      <div class="search-result-item" onclick="showTopic('${t.topic}')">
+        <div class="sri-unit">${t.unit}</div>
+        <div class="sri-jp">${t.jp}</div>
+        <div class="sri-cn">${t.cn}</div>
+        <div class="sri-desc">${t.desc}</div>
+      </div>
+    `).join('');
+}
+
+function showTopic(id) {
+  document.getElementById('searchInput').value = '';
+  document.getElementById('searchResults').classList.remove('visible');
+  document.getElementById('welcome-screen').style.display = 'none';
+
+  document.querySelectorAll('.topic').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.sidebar-link').forEach(l => l.classList.remove('active'));
+
+  const topic = document.getElementById('topic-' + id);
+  if (topic) topic.classList.add('active');
+
+  document.querySelectorAll('.sidebar-link').forEach(l => {
+    if (l.getAttribute('onclick') && l.getAttribute('onclick').includes(id)) {
+      l.classList.add('active');
+    }
+  });
+
+  const mainArea = document.getElementById('mainArea');
+  mainArea.style.display = 'block';
+  mainArea.scrollTop = 0;
+  window.scrollTo(0, 0);
+}
+
+function toggleBox(header) {
+  const box = header.closest('.concept-box');
+  box.classList.toggle('open');
+}
+</script>
+</body>
+</html>
