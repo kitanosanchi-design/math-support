@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>出発点さがし｜公務員試験 自学</title>
+<style>
+:root{
+  --paper:#EDF0EE;
+  --ink:#111A21;
+  --ink-soft:#4A5A63;
+  --rule:#C2CCC9;
+  --ai:#1F4E79;        /* 藍：正解・現在地 */
+  --yamabuki:#C97C06;  /* 山吹：出発点マーカー */
+  --dim:#8C9A9C;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  background:var(--paper);
+  color:var(--ink);
+  font-family:"Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic",sans-serif;
+  font-size:16px;line-height:1.75;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:560px;margin:0 auto;padding:24px 20px 64px}
+h1,h2,.mincho{
+  font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;
+  font-weight:600;letter-spacing:.04em;
+}
+h1{font-size:28px;line-height:1.4;margin:0 0 4px}
+h2{font-size:20px;margin:36px 0 10px}
+.eyebrow{
+  font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+  font-size:11px;letter-spacing:.22em;color:var(--ink-soft);
+  text-transform:uppercase;margin:0 0 14px;
+}
+p{margin:0 0 14px}
+.lead{color:var(--ink-soft);font-size:15px}
+hr{border:0;border-top:1px solid var(--rule);margin:26px 0}
+
+/* ボタン */
+button{font:inherit;color:inherit;cursor:pointer}
+.btn{
+  display:block;width:100%;padding:14px 16px;margin:0 0 10px;
+  background:transparent;border:1px solid var(--rule);border-radius:2px;
+  text-align:left;transition:border-color .12s,background .12s;
+}
+.btn:hover{border-color:var(--ai)}
+.btn:focus-visible{outline:2px solid var(--yamabuki);outline-offset:2px}
+.btn .k{
+  font-family:ui-monospace,monospace;font-size:12px;color:var(--dim);
+  margin-right:12px;
+}
+.btn.dontknow{border-style:dashed;color:var(--ink-soft)}
+.primary{
+  display:block;width:100%;padding:15px;border:0;border-radius:2px;
+  background:var(--ink);color:var(--paper);text-align:center;
+  letter-spacing:.08em;margin-top:8px;
+}
+.primary:focus-visible{outline:2px solid var(--yamabuki);outline-offset:2px}
+.ghost{
+  background:transparent;border:1px solid var(--rule);border-radius:2px;
+  padding:10px 14px;font-size:14px;color:var(--ink-soft);
+}
+
+/* 進捗 */
+.bar{height:2px;background:var(--rule);margin:0 0 22px;position:relative}
+.bar i{position:absolute;left:0;top:0;height:2px;background:var(--ai);transition:width .25s}
+.count{
+  font-family:ui-monospace,monospace;font-size:12px;color:var(--ink-soft);
+  letter-spacing:.1em;margin-bottom:6px;
+}
+.qtext{font-size:19px;line-height:1.7;margin:0 0 20px}
+.qtag{font-size:12px;color:var(--dim);letter-spacing:.1em;margin-bottom:8px}
+
+/* 梯子（署名要素） */
+.ladder{margin:22px 0 8px;border-left:1px solid var(--rule);padding-left:0}
+.rung{
+  display:grid;grid-template-columns:64px 1fr auto;align-items:center;
+  gap:10px;padding:11px 0 11px 14px;border-bottom:1px solid var(--rule);
+  position:relative;
+}
+.rung .no{
+  font-family:ui-monospace,monospace;font-size:12px;color:var(--dim);letter-spacing:.06em;
+}
+.rung .nm{font-size:15px}
+.rung .sc{font-family:ui-monospace,monospace;font-size:13px;color:var(--ink-soft)}
+.rung.ok .sc{color:var(--ai)}
+.rung.here{background:rgba(201,124,6,.09)}
+.rung.here::before{
+  content:"";position:absolute;left:-1px;top:0;bottom:0;width:3px;background:var(--yamabuki);
+}
+.rung.here .nm{font-weight:700}
+.here-tag{
+  display:inline-block;font-family:ui-monospace,monospace;font-size:10px;
+  letter-spacing:.14em;color:#fff;background:var(--yamabuki);
+  padding:2px 7px;margin-left:8px;vertical-align:2px;
+}
+.rung.above{opacity:.45}
+
+/* 結果 */
+.card{border:1px solid var(--rule);border-radius:2px;padding:18px;margin:0 0 16px;background:rgba(255,255,255,.5)}
+.card h3{margin:0 0 8px;font-size:16px;letter-spacing:.04em}
+.metric{display:flex;gap:26px;margin:18px 0 4px}
+.metric div span{display:block;font-family:ui-monospace,monospace;font-size:26px;color:var(--ai)}
+.metric div small{font-size:12px;color:var(--ink-soft);letter-spacing:.08em}
+ol.plan{margin:0;padding-left:1.3em}
+ol.plan li{margin-bottom:10px}
+.rev{border-top:1px solid var(--rule);padding:12px 0;font-size:14px}
+.rev .st{font-family:ui-monospace,monospace;font-size:11px;letter-spacing:.1em;margin-right:8px}
+.st.o{color:var(--ai)}.st.x{color:var(--yamabuki)}.st.d{color:var(--dim)}
+.rev .ans{color:var(--ink-soft);font-size:13px;display:block;margin-top:2px}
+.foot{font-size:12px;color:var(--dim);margin-top:34px;line-height:1.8}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+
+<script>
+/* ============ 段階（下が土台） ============ */
+const STAGES = [
+  {id:1, name:"整数と分数の計算",   fix:"分数の通分と、マイナスの入った計算。ここが崩れていると上は全部崩れる。"},
+  {id:2, name:"小数と単位",         fix:"小数のかけ算の桁と、km↔m・時間↔分の変換。"},
+  {id:3, name:"割合",               fix:"「の」を×に、「は」を=に置きかえる練習。%は100で割ってから使う。"},
+  {id:4, name:"比",                 fix:"比を「①がいくつ分か」に読みかえる。線分図を必ず描く。"},
+  {id:5, name:"速さ",               fix:"速さ・時間・道のりの3量。単位を先に揃えてから式を立てる。"},
+  {id:6, name:"方程式と立式",       fix:"答えを出す前に、何をxとおくかを言葉で書く。ここが数的推理の本体。"},
+  {id:7, name:"数的推理の型",       fix:"和差算・仕事算・つるかめ算・順位。型ごとに数字違いで反復する。"}
+];
+
+/* ============ 診断20問 ============ */
+const Q = [
+ {s:1,q:"3/4 + 1/6 = ?",         c:["11/12","4/10","3/5","1/24"]},
+ {s:1,q:"2/3 ÷ 1/2 = ?",         c:["4/3","1/3","3/4","2/6"]},
+ {s:1,q:"7 − (−3) × 2 = ?",      c:["13","20","1","−13"]},
+ {s:2,q:"0.2 × 0.3 = ?",         c:["0.06","0.6","0.5","6"]},
+ {s:2,q:"1.5 km は何 m ?",       c:["1500 m","150 m","15000 m","15 m"]},
+ {s:3,q:"800円の15%はいくら?",   c:["120円","12円","1200円","53円"]},
+ {s:3,q:"ある数の20%が60。ある数は?", c:["300","12","80","120"]},
+ {s:3,q:"定価1200円の3割引は?",  c:["840円","360円","900円","1160円"]},
+ {s:4,q:"640 を 3:5 に分けたとき、少ない方は?", c:["240","400","384","128"]},
+ {s:4,q:"a : b = 2 : 3 で b = 12。a は?",       c:["8","18","6","24"]},
+ {s:5,q:"時速4kmで45分歩くと何km進む?",         c:["3 km","4.5 km","2.5 km","180 km"]},
+ {s:5,q:"12 km を 2時間で進んだ。速さは?",      c:["時速6km","時速24km","時速10km","時速0.17km"]},
+ {s:5,q:"秒速5m は時速何km?",                   c:["18 km","300 km","5 km","1.8 km"]},
+ {s:6,q:"2x + 5 = 17 のとき x は?",             c:["6","11","22","4"]},
+ {s:6,q:"「ある数を3倍して4を引くと20」を式にすると?", c:["3x − 4 = 20","3(x − 4) = 20","x/3 − 4 = 20","3x + 4 = 20"]},
+ {s:6,q:"1本80円の鉛筆をx本と、100円の袋を1つ買って全部で660円。鉛筆は何本?", c:["7本","8本","6本","9本"]},
+ {s:7,q:"兄と弟の年齢の和は30、差は4。兄は何歳?", c:["17歳","13歳","15歳","26歳"]},
+ {s:7,q:"Aが1人で6日、Bが1人で12日かかる仕事。2人だと何日?", c:["4日","9日","18日","3日"]},
+ {s:7,q:"10円玉と50円玉が合わせて12枚で320円。50円玉は何枚?", c:["5枚","7枚","4枚","6枚"]},
+ {s:7,q:"A・B・Cが競走。AはBより速く、CはAより速い。1位は?", c:["C","A","B","決まらない"]}
+];
+/* 正解は常に c[0]。表示時にシャッフルする */
+
+const COURSE = [
+  {k:"police", n:"警察官",  m:"教養試験の中で数的処理の比重が大きい。計算力よりも、型を見抜く速さで差がつく。"},
+  {k:"fire",   n:"消防士",  m:"教養試験の数的処理が中心。区分ごとに構成が違うので、志望先の実施要項を必ず確認する。"},
+  {k:"jsdf",   n:"自衛官",  m:"「数学」という科目そのものが出る。数的処理だけでなく、高校数学の基本計算まで戻る必要がある。"},
+  {k:"none",   n:"まだ決めていない", m:"どれを受けるにせよ、土台は同じ。まず出発点を固める。"}
+];
+
+function copyText(t){
+  const done=()=>{ const e=document.getElementById("copied"); if(e)e.style.display="block"; };
+  if(navigator.clipboard && window.isSecureContext){
+    navigator.clipboard.writeText(t).then(done).catch(()=>fallback(t,done));
+  } else fallback(t,done);
+}
+function fallback(t,done){
+  const ta=document.createElement("textarea");
+  ta.value=t; ta.setAttribute("readonly","");
+  ta.style.cssText="position:fixed;top:0;left:0;opacity:0";
+  document.body.appendChild(ta);
+  ta.select(); ta.setSelectionRange(0,t.length);
+  try{ document.execCommand("copy"); done(); }catch(e){ alert(t); }
+  document.body.removeChild(ta);
+}
+
+let state={screen:"start",course:null,i:0,ans:[],order:[]};
+const app=document.getElementById("app");
+const shuffle=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(v=>v[1]);
+const esc=s=>String(s).replace(/[&<>]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[m]));
+
+function render(){
+  if(state.screen==="start")  return start();
+  if(state.screen==="quiz")   return quiz();
+  if(state.screen==="result") return result();
+}
+
+function start(){
+  app.innerHTML=`
+    <p class="eyebrow">Step 0 / 出発点さがし</p>
+    <h1>これは点数をつける<br>テストではない。</h1>
+    <p class="lead">20問解くと、あなたが「どこから」やり直せばいいかが出ます。できない問題があるほど、出発点がはっきりします。</p>
+    <hr>
+    <p style="font-size:15px"><strong>ひとつだけ約束。</strong><br>わからない問題は、あてずっぽうで選ばずに「わからない」を押してください。あてずっぽうで当たると、出発点がずれます。</p>
+    <hr>
+    <p class="eyebrow">受けたい試験</p>
+    <div id="courses"></div>`;
+  const box=document.getElementById("courses");
+  COURSE.forEach(c=>{
+    const b=document.createElement("button");
+    b.className="btn"; b.innerHTML=`<span class="k">▸</span>${c.n}`;
+    b.onclick=()=>{ state.course=c; state.order=Q.map(q=>shuffle(q.c)); state.screen="quiz"; render(); };
+    box.appendChild(b);
+  });
+}
+
+function quiz(){
+  const n=state.i, q=Q[n], opts=state.order[n];
+  app.innerHTML=`
+    <div class="count">${String(n+1).padStart(2,"0")} / 20</div>
+    <div class="bar"><i style="width:${n/20*100}%"></i></div>
+    <div class="qtag">${esc(STAGES[q.s-1].name)}</div>
+    <p class="qtext">${esc(q.q)}</p>
+    <div id="opts"></div>
+    <button class="btn dontknow" id="dk"><span class="k">—</span>わからない</button>`;
+  const box=document.getElementById("opts");
+  opts.forEach((o,j)=>{
+    const b=document.createElement("button");
+    b.className="btn";
+    b.innerHTML=`<span class="k">${"ABCD"[j]}</span>${esc(o)}`;
+    b.onclick=()=>pick(o);
+    box.appendChild(b);
+  });
+  document.getElementById("dk").onclick=()=>pick(null);
+  window.scrollTo(0,0);
+}
+
+function pick(choice){
+  const q=Q[state.i];
+  state.ans.push({picked:choice, ok:choice===q.c[0], dk:choice===null});
+  state.i++;
+  state.screen = state.i>=Q.length ? "result" : "quiz";
+  render();
+}
+
+function result(){
+  // 段階ごとの集計
+  const per=STAGES.map(s=>({...s,t:0,o:0,d:0}));
+  Q.forEach((q,i)=>{
+    const p=per[q.s-1], a=state.ans[i];
+    p.t++; if(a.ok)p.o++; if(a.dk)p.d++;
+  });
+  // 出発点 = 下から見て正答率60%未満の最初の段
+  let startIdx=per.findIndex(p=>p.o/p.t<0.6);
+  const cleared = startIdx===-1;
+  if(cleared) startIdx=per.length-1;
+  const total=state.ans.filter(a=>a.ok).length;
+  const dks=state.ans.filter(a=>a.dk).length;
+  const sp=per[startIdx];
+
+  const ladder=per.map((p,i)=>{
+    const cls=[ p.o/p.t>=0.6?"ok":"", (!cleared&&i===startIdx)?"here":"", i>startIdx?"above":"" ].join(" ");
+    return `<div class="rung ${cls}">
+      <div class="no">段 ${p.id}</div>
+      <div class="nm">${esc(p.name)}${(!cleared&&i===startIdx)?'<span class="here-tag">ここから</span>':""}</div>
+      <div class="sc">${p.o}/${p.t}</div>
+    </div>`;
+  }).reverse().join("");
+
+  const plan = cleared ? `
+    <ol class="plan">
+      <li>土台は通っています。ここから先は<strong>速さ</strong>の訓練に移ります。</li>
+      <li>1問2分半を体で覚える。ストップウォッチを置いて解く。</li>
+      <li>数的推理の型を、同じ型ごとに数字違いで5回まわす。</li>
+      <li>間違えた問題は、答えではなく<strong>「何をxとおいたか」</strong>だけをノートに書き写す。</li>
+    </ol>` : `
+    <ol class="plan">
+      <li><strong>段${sp.id}「${esc(sp.name)}」から始める。</strong>ここより上には当分手を出さない。</li>
+      <li>${esc(sp.fix)}</li>
+      <li>1日15分。同じ型を、数字だけ変えて5回連続で解く。5回目に手が止まらなければ次へ。</li>
+      <li>解答を写さない。途中式を1行ずつ、声に出して読みながら書く。</li>
+      <li>3日たったら、段${sp.id}をもう一度だけ通しでやる。落ちていたら戻る。</li>
+    </ol>`;
+
+  const review=Q.map((q,i)=>{
+    const a=state.ans[i];
+    const mark=a.dk?'<span class="st d">— 未回答</span>':(a.ok?'<span class="st o">○</span>':'<span class="st x">×</span>');
+    const line=a.ok?"":`<span class="ans">正解 ${esc(q.c[0])}${a.dk?"":" ／ あなたの答え "+esc(a.picked)}</span>`;
+    return `<div class="rev">${mark}${esc(q.q)}${line}</div>`;
+  }).join("");
+
+  app.innerHTML=`
+    <p class="eyebrow">Result / 出発点</p>
+    <h1>${cleared?"土台は通っている。":`段 ${sp.id} から。`}</h1>
+    <div class="metric">
+      <div><span>${total}/20</span><small>正解</small></div>
+      <div><span>${dks}</span><small>わからない</small></div>
+    </div>
+    <p class="lead">${dks>0?"「わからない」を押せたのは正直さです。そこは伸びしろとして数えます。":"すべて選んで答えました。あてずっぽうが混じっていたら、結果は実際より上に出ています。"}</p>
+
+    <h2>到達段階</h2>
+    <div class="ladder">${ladder}</div>
+
+    <h2>やることの順番</h2>
+    <div class="card">${plan}</div>
+
+    <div class="card">
+      <h3>${esc(state.course.n)}を受けるなら</h3>
+      <p style="margin:0;font-size:15px">${esc(state.course.m)}</p>
+    </div>
+
+    <h2>20問の内訳</h2>
+    ${review}
+
+    <div style="display:flex;gap:8px;margin-top:22px;flex-wrap:wrap">
+      <button class="ghost" id="copy">結果をコピー</button>
+      <button class="ghost" id="again">もう一度やる</button>
+    </div>
+    <p class="foot" id="copied" style="display:none;margin-top:8px;color:var(--ai)">コピーしました。LINEに貼りつけて送ってください。</p>
+    <p class="foot">この診断は出発点を決めるためのものです。志望先の試験区分・科目構成は、必ず各採用サイトの実施要項で確認してください。</p>`;
+  document.getElementById("copy").onclick=()=>{
+    const txt =
+      "【出発点さがし】\n"+
+      "志望：" + state.course.n + "\n"+
+      "出発点：" + (cleared ? "土台クリア（速さの訓練へ）" : "段"+sp.id+" "+sp.name) + "\n"+
+      "正解 " + total + "/20 ／ わからない " + dks + "\n"+
+      "段別 " + per.map(p=>p.id+":"+p.o+"/"+p.t).join("  ");
+    copyText(txt);
+  };
+  document.getElementById("again").onclick=()=>{
+    state={screen:"start",course:null,i:0,ans:[],order:[]}; render();
+  };
+  window.scrollTo(0,0);
+}
+
+render();
+</script>
+</body>
+</html>
