@@ -206,6 +206,7 @@ function start(){
     b.onclick=()=>{ state.course=c; state.order=Q.map(q=>shuffle(q.c)); state.screen="quiz"; render(); };
     box.appendChild(b);
   });
+  window.scrollTo(0,0);
 }
 
 function quiz(){
@@ -244,8 +245,9 @@ function result(){
     const p=per[q.s-1], a=state.ans[i];
     p.t++; if(a.ok)p.o++; if(a.dk)p.d++;
   });
-  // 出発点 = 下から見て正答率60%未満の最初の段
-  let startIdx=per.findIndex(p=>p.o/p.t<0.6);
+  // 出発点 = 下から見て「不正解が2問以上」または「その段が全滅」の最初の段
+  // 1問だけの取りこぼしは、うっかりミスとみなして通す
+  let startIdx=per.findIndex(p=> (p.t-p.o)>=2 || p.o===0 );
   const cleared = startIdx===-1;
   if(cleared) startIdx=per.length-1;
   const total=state.ans.filter(a=>a.ok).length;
@@ -253,7 +255,7 @@ function result(){
   const sp=per[startIdx];
 
   const ladder=per.map((p,i)=>{
-    const cls=[ p.o/p.t>=0.6?"ok":"", (!cleared&&i===startIdx)?"here":"", i>startIdx?"above":"" ].join(" ");
+    const cls=[ ((p.t-p.o)<2 && p.o>0)?"ok":"", (!cleared&&i===startIdx)?"here":"", i>startIdx?"above":"" ].join(" ");
     return `<div class="rung ${cls}">
       <div class="no">段 ${p.id}</div>
       <div class="nm">${esc(p.name)}${(!cleared&&i===startIdx)?'<span class="here-tag">ここから</span>':""}</div>
@@ -313,12 +315,14 @@ function result(){
     <p class="foot" id="copied" style="display:none;margin-top:8px;color:var(--ai)">コピーしました。LINEに貼りつけて送ってください。</p>
     <p class="foot">この診断は出発点を決めるためのものです。志望先の試験区分・科目構成は、必ず各採用サイトの実施要項で確認してください。</p>`;
   document.getElementById("copy").onclick=()=>{
+    const miss = state.ans.map((a,i)=> a.ok?null:("Q"+(i+1)+(a.dk?"?":""))).filter(v=>v);
     const txt =
       "【出発点さがし】\n"+
       "志望：" + state.course.n + "\n"+
       "出発点：" + (cleared ? "土台クリア（速さの訓練へ）" : "段"+sp.id+" "+sp.name) + "\n"+
       "正解 " + total + "/20 ／ わからない " + dks + "\n"+
-      "段別 " + per.map(p=>p.id+":"+p.o+"/"+p.t).join("  ");
+      "段別 " + per.map(p=>p.id+":"+p.o+"/"+p.t).join("  ") + "\n"+
+      "取りこぼし " + (miss.length ? miss.join(" ") : "なし") + "（?はわからない）";
     copyText(txt);
   };
   document.getElementById("again").onclick=()=>{
