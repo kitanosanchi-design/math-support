@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>段1 分数と符号｜10問ドリル</title>
+<style>
+:root{
+  --paper:#EDF0EE; --ink:#111A21; --ink-soft:#4A5A63;
+  --rule:#C2CCC9; --ai:#1F4E79; --yamabuki:#C97C06; --dim:#8C9A9C;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);
+  font-family:"Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic",sans-serif;
+  font-size:16px;line-height:1.75;-webkit-font-smoothing:antialiased;}
+.wrap{max-width:560px;margin:0 auto;padding:24px 20px 40px}
+h1{font-family:"Hiragino Mincho ProN","Yu Mincho",serif;font-weight:600;
+  font-size:26px;line-height:1.45;margin:0 0 6px;letter-spacing:.04em}
+h2{font-family:"Hiragino Mincho ProN","Yu Mincho",serif;font-size:19px;margin:30px 0 10px}
+.eyebrow{font-family:ui-monospace,monospace;font-size:11px;letter-spacing:.22em;
+  color:var(--ink-soft);margin:0 0 14px}
+p{margin:0 0 14px} .lead{color:var(--ink-soft);font-size:15px}
+hr{border:0;border-top:1px solid var(--rule);margin:24px 0}
+button{font:inherit;color:inherit;cursor:pointer}
+.primary{display:block;width:100%;padding:15px;border:0;border-radius:2px;
+  background:var(--ink);color:var(--paper);text-align:center;letter-spacing:.08em}
+.ghost{background:transparent;border:1px solid var(--rule);border-radius:2px;
+  padding:11px 15px;font-size:14px;color:var(--ink-soft)}
+.count{font-family:ui-monospace,monospace;font-size:12px;color:var(--ink-soft);letter-spacing:.1em}
+.bar{height:2px;background:var(--rule);margin:6px 0 26px;position:relative}
+.bar i{position:absolute;left:0;top:0;height:2px;background:var(--ai);transition:width .25s}
+.tag{font-size:12px;color:var(--dim);letter-spacing:.1em;margin-bottom:10px}
+.expr{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+  font-size:30px;letter-spacing:.02em;margin:0 0 22px;line-height:1.5}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;
+  text-align:center;margin:0 3px;line-height:1.15}
+.frac .n{border-bottom:2px solid var(--ink);padding:0 5px}
+.frac .d{padding:0 5px}
+.field{border:1px solid var(--rule);background:#fff;border-radius:2px;
+  padding:14px;text-align:center;font-family:ui-monospace,monospace;
+  font-size:26px;min-height:60px;letter-spacing:.06em}
+.field.empty{color:var(--dim)}
+.pad{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0 4px}
+.pad button{padding:15px 0;border:1px solid var(--rule);background:transparent;
+  border-radius:2px;font-family:ui-monospace,monospace;font-size:19px}
+.pad button:active{background:rgba(31,78,121,.12)}
+.pad .wide{grid-column:span 2}
+.pad .go{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.judge{margin:18px 0 0;padding:16px;border-radius:2px;border:1px solid var(--rule)}
+.judge.ok{border-color:var(--ai);background:rgba(31,78,121,.07)}
+.judge.ng{border-color:var(--yamabuki);background:rgba(201,124,6,.09)}
+.judge .h{font-family:ui-monospace,monospace;font-size:12px;letter-spacing:.14em;margin-bottom:6px}
+.judge.ok .h{color:var(--ai)} .judge.ng .h{color:var(--yamabuki)}
+.judge .hint{font-size:14px;color:var(--ink-soft);margin-top:8px}
+.metric{display:flex;gap:26px;margin:16px 0 6px}
+.metric div span{display:block;font-family:ui-monospace,monospace;font-size:28px;color:var(--ai)}
+.metric div small{font-size:12px;color:var(--ink-soft);letter-spacing:.08em}
+.row{display:grid;grid-template-columns:1fr auto;gap:10px;
+  border-bottom:1px solid var(--rule);padding:10px 0;font-size:14px;align-items:center}
+.row .sc{font-family:ui-monospace,monospace;font-size:13px;color:var(--ink-soft)}
+.rev{border-top:1px solid var(--rule);padding:11px 0;font-size:14px;
+  font-family:ui-monospace,monospace}
+.rev .st{margin-right:8px} .st.o{color:var(--ai)} .st.x{color:var(--yamabuki)}
+.rev .ans{color:var(--ink-soft);font-size:12px;display:block;
+  font-family:"Hiragino Kaku Gothic ProN",sans-serif}
+.foot{font-size:12px;color:var(--dim);margin-top:30px;line-height:1.8}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<script>
+/* ===== 分数ユーティリティ ===== */
+const gcd=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b];}return a||1;};
+function F(n,d){
+  if(d<0){n=-n;d=-d;}
+  const g=gcd(n,d);
+  return {n:n/g, d:d/g};
+}
+const add=(x,y)=>F(x.n*y.d+y.n*x.d, x.d*y.d);
+const sub=(x,y)=>F(x.n*y.d-y.n*x.d, x.d*y.d);
+const mul=(x,y)=>F(x.n*y.n, x.d*y.d);
+const div=(x,y)=>F(x.n*y.d, x.d*y.n);
+const ri=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+
+/* 表示用 */
+function fr(x){
+  if(x.d===1) return String(x.n);
+  const s = x.n<0 ? "−" : "";
+  return s+'<span class="frac"><span class="n">'+Math.abs(x.n)+'</span><span class="d">'+x.d+'</span></span>';
+}
+const plain=x=> x.d===1 ? String(x.n) : (x.n+"/"+x.d);
+
+/* ===== 型ごとの出題 ===== */
+const TYPES={
+  A:{name:"分数のたし算・ひき算",
+     hint:"分母をそろえてから、分子だけを計算する。答えは約分まで。"},
+  B:{name:"分数のかけ算・わり算",
+     hint:"かけ算は分母どうし・分子どうし。わり算はひっくり返してかける。"},
+  C:{name:"負の数の四則",
+     hint:"×と÷を先に。マイナス×マイナスはプラス。−(−q) は +q。"}
+};
+
+function makeA(){
+  const b=ri(2,9), d=ri(2,9);
+  const a=ri(1,b-1), c=ri(1,d-1);
+  const op=pick(["+","−"]);
+  const x=F(a,b), y=F(c,d);
+  const ans = op==="+" ? add(x,y) : sub(x,y);
+  return {t:"A", html: fr(x)+" "+op+" "+fr(y)+" =", ans};
+}
+function makeB(){
+  const b=ri(2,9), d=ri(2,9);
+  const a=ri(1,9), c=ri(1,9);
+  const op=pick(["×","÷"]);
+  const x=F(a,b), y=F(c,d);
+  const ans = op==="×" ? mul(x,y) : div(x,y);
+  return {t:"B", html: fr(x)+" "+op+" "+fr(y)+" =", ans};
+}
+function makeC(){
+  const p=ri(2,12), q=ri(2,9), r=ri(2,6);
+  const t=[
+    ()=>({e:p+" − (−"+q+")",              v:p+q}),
+    ()=>({e:p+" + (−"+q+") × "+r,         v:p-q*r}),
+    ()=>({e:"(−"+p+") × (−"+q+") + "+r,   v:p*q+r}),
+    ()=>({e:p+" − "+q+" × (−"+r+")",      v:p+q*r}),
+    ()=>({e:"(−"+(q*r)+") ÷ "+q,          v:-r}),
+    ()=>({e:p+" − "+q+" − (−"+r+")",      v:p-q+r})
+  ];
+  const o=pick(t)();
+  return {t:"C", html:o.e+" =", ans:F(o.v,1)};
+}
+function makeSet(){
+  const qs=[];
+  for(let i=0;i<4;i++) qs.push(makeA());
+  for(let i=0;i<3;i++) qs.push(makeB());
+  for(let i=0;i<3;i++) qs.push(makeC());
+  return qs.map(v=>[Math.random(),v]).sort((a,b)=>a[0]-b[0]).map(v=>v[1]);
+}
+
+/* ===== 入力の解釈 ===== */
+function parse(s){
+  s=s.replace(/−/g,"-").trim();
+  if(!s || s==="-") return null;
+  if(/^-?\d+$/.test(s)) return F(parseInt(s,10),1);
+  const m=s.match(/^(-?\d+)\/(-?\d+)$/);
+  if(!m) return null;
+  const d=parseInt(m[2],10);
+  if(d===0) return null;
+  return F(parseInt(m[1],10), d);
+}
+const same=(x,y)=> x&&y&&x.n===y.n&&x.d===y.d;
+
+/* ===== 状態 ===== */
+let S={screen:"start", qs:[], i:0, buf:"", judged:null, log:[]};
+const app=document.getElementById("app");
+
+function start(){
+  app.innerHTML=`
+   <p class="eyebrow">段 1 / 分数と符号</p>
+   <h1>10問。<br>数字は毎回変わる。</h1>
+   <p class="lead">同じ型を、数字だけ変えて繰り返します。5回連続で手が止まらなくなったら、次の段へ進んでください。</p>
+   <hr>
+   <p style="font-size:15px"><strong>答えの書き方</strong><br>
+   分数は <code>5/6</code>、整数は <code>7</code>、マイナスは <code>-5/6</code> のように入れます。<br>
+   <strong>約分まで済ませること。</strong>10/12 は不正解です。</p>
+   <hr>
+   <button class="primary" id="go">はじめる</button>
+   <p class="foot">計算用紙とえんぴつを手元に置いてください。暗算でやると、身につきません。</p>`;
+  document.getElementById("go").onclick=()=>{
+    S={screen:"quiz", qs:makeSet(), i:0, buf:"", judged:null, log:[]};
+    render();
+  };
+  window.scrollTo(0,0);
+}
+
+function quiz(){
+  const q=S.qs[S.i];
+  const j=S.judged;
+  app.innerHTML=`
+   <div class="count">${String(S.i+1).padStart(2,"0")} / 10</div>
+   <div class="bar"><i style="width:${S.i/10*100}%"></i></div>
+   <div class="tag">${TYPES[q.t].name}</div>
+   <div class="expr">${q.html}</div>
+   <div class="field ${S.buf?"":"empty"}" id="fld">${S.buf? S.buf.replace(/-/g,"−") : "ここに答え"}</div>
+   <div class="pad" id="pad"></div>
+   <div id="jd"></div>`;
+
+  const pad=document.getElementById("pad");
+  const keys=["7","8","9","⌫","4","5","6","/","1","2","3","-","0"];
+  keys.forEach(k=>{
+    const b=document.createElement("button");
+    b.textContent = k==="-" ? "−" : k;
+    b.onclick=()=>{
+      if(S.judged) return;
+      if(k==="⌫") S.buf=S.buf.slice(0,-1);
+      else S.buf+=k;
+      render();
+    };
+    pad.appendChild(b);
+  });
+  const go=document.createElement("button");
+  go.className="wide go";
+  go.textContent = S.judged ? "つぎへ" : "こたえあわせ";
+  go.onclick=()=> S.judged ? next() : judge();
+  pad.appendChild(go);
+
+  if(j){
+    const box=document.getElementById("jd");
+    box.innerHTML=`<div class="judge ${j.ok?"ok":"ng"}">
+      <div class="h">${j.ok?"○ せいかい":"× ちがう"}</div>
+      ${j.ok?"":`正解は <strong>${plain(q.ans)}</strong>${j.mine?"　あなたの答え "+j.mine:"　（未入力）"}`}
+      <div class="hint">${TYPES[q.t].hint}</div></div>`;
+  }
+  window.scrollTo(0,0);
+}
+
+function judge(){
+  const q=S.qs[S.i];
+  const got=parse(S.buf);
+  const ok=same(got,q.ans);
+  S.judged={ok, mine:S.buf?S.buf.replace(/-/g,"−"):null};
+  S.log.push({t:q.t, ok, e:q.html, a:plain(q.ans), mine:S.buf});
+  render();
+}
+function next(){
+  S.i++; S.buf=""; S.judged=null;
+  if(S.i>=S.qs.length) S.screen="result";
+  render();
+}
+
+function result(){
+  const tot=S.log.filter(l=>l.ok).length;
+  const per=Object.keys(TYPES).map(k=>{
+    const g=S.log.filter(l=>l.t===k);
+    return {k, name:TYPES[k].name, o:g.filter(l=>l.ok).length, t:g.length};
+  });
+  const weak=per.filter(p=>p.o<p.t).sort((a,b)=>(a.o/a.t)-(b.o/b.t))[0];
+
+  app.innerHTML=`
+   <p class="eyebrow">段 1 / 結果</p>
+   <h1>${tot}問できた。</h1>
+   <div class="metric"><div><span>${tot}/10</span><small>正解</small></div></div>
+   <p class="lead">${
+     tot===10 ? "全問正解。この状態をあと4回続けられたら、段1は卒業です。"
+     : tot>=7 ? "あと少しです。間違えた型だけ、もう一度回してください。"
+     : "まだ手が慣れていません。今日はもう1セットだけ。"
+   }</p>
+
+   <h2>型べつ</h2>
+   ${per.map(p=>`<div class="row"><div>${p.name}</div><div class="sc">${p.o}/${p.t}</div></div>`).join("")}
+   ${weak?`<p class="lead" style="margin-top:14px"><strong>次にやること：</strong>${weak.name}。${TYPES[weak.k].hint}</p>`:""}
+
+   <h2>10問の中身</h2>
+   ${S.log.map(l=>`<div class="rev"><span class="st ${l.ok?"o":"x"}">${l.ok?"○":"×"}</span>${l.e} ${l.a}
+     ${l.ok?"":`<span class="ans">あなたの答え ${l.mine?l.mine.replace(/-/g,"−"):"未入力"}</span>`}</div>`).join("")}
+
+   <div style="display:flex;gap:8px;margin-top:22px;flex-wrap:wrap">
+     <button class="ghost" id="again">もう1セット</button>
+     <button class="ghost" id="copy">結果をコピー</button>
+   </div>
+   <p class="foot" id="copied" style="display:none;color:var(--ai)">コピーしました。LINEに貼りつけて送ってください。</p>
+   <p class="foot">1日1セット。5セット続けて8問以上とれたら、段2へ。</p>`;
+
+  document.getElementById("again").onclick=()=>{
+    S={screen:"quiz", qs:makeSet(), i:0, buf:"", judged:null, log:[]};
+    render();
+  };
+  document.getElementById("copy").onclick=()=>{
+    const txt="【段1 分数と符号】\n正解 "+tot+"/10\n"+
+      per.map(p=>p.name+" "+p.o+"/"+p.t).join("\n");
+    copyText(txt);
+  };
+  window.scrollTo(0,0);
+}
+
+function copyText(t){
+  const done=()=>{const e=document.getElementById("copied"); if(e)e.style.display="block";};
+  if(navigator.clipboard && window.isSecureContext){
+    navigator.clipboard.writeText(t).then(done).catch(()=>fb(t,done));
+  } else fb(t,done);
+}
+function fb(t,done){
+  const ta=document.createElement("textarea");
+  ta.value=t; ta.setAttribute("readonly","");
+  ta.style.cssText="position:fixed;top:0;left:0;opacity:0";
+  document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0,t.length);
+  try{document.execCommand("copy"); done();}catch(e){alert(t);}
+  document.body.removeChild(ta);
+}
+
+function render(){
+  if(S.screen==="start")  return start();
+  if(S.screen==="quiz")   return quiz();
+  if(S.screen==="result") return result();
+}
+render();
+</script>
+</body>
+</html>
